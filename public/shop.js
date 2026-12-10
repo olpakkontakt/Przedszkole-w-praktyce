@@ -9,10 +9,6 @@ function httpsUrl(value) {
   }
 }
 
-const price = document.querySelector('#price');
-const buy = document.querySelector('#buy');
-const checkout = httpsUrl(oferta.koszyk);
-const hasPrice = Number.isFinite(oferta.cenaPLN) && oferta.cenaPLN > 0;
 const contact = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(oferta.email) ? `mailto:${oferta.email}` : null;
 const links = [
   ['contact', 'Kontakt', contact],
@@ -21,31 +17,20 @@ const links = [
   ['rights', 'Prawa konsumenta', httpsUrl(oferta.prawaKonsumenta)],
 ];
 
-if (hasPrice) {
-  price.textContent = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' }).format(oferta.cenaPLN);
-}
-
 for (const [field, label, href] of links) {
   if (!href) continue;
   const link = document.createElement('a');
   link.href = href;
   link.textContent = label;
-  document.querySelector(`[data-info="${field}"]`).replaceChildren(link);
+  const info = document.querySelector(`[data-info="${field}"]`);
+  info.replaceChildren(link);
+  info.hidden = false;
 }
 
 if (oferta.sprzedawca.trim()) {
-  document.querySelector('[data-info="seller"]').textContent = oferta.sprzedawca;
-}
-
-if (checkout && hasPrice && oferta.dostawa.trim() && oferta.sprzedawca.trim() && links.every(([, , href]) => href)) {
-  const link = document.createElement('a');
-  link.className = buy.className;
-  link.href = checkout;
-  link.append(...buy.childNodes);
-  buy.replaceWith(link);
-  for (const note of document.querySelectorAll('[data-delivery]')) {
-    note.textContent = oferta.dostawa;
-  }
+  const seller = document.querySelector('[data-info="seller"]');
+  seller.textContent = oferta.sprzedawca;
+  seller.hidden = false;
 }
 
 const preview = document.querySelector('#podglad-dialog');

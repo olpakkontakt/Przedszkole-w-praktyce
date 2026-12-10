@@ -1,2 +1,7 @@
 [build]
   publish = "public"
+
+[[redirects]]
+  from = "/kup"
+  to = "https://www.naffy.io/ola-wolanin/11-doswiadczen-edukacyjnych-bez-chaosu-2cj"
+  status = 302
